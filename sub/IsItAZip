@@ -1,0 +1,10 @@
+sub IsItAZip()
+	system("mimeset -f " + chr$(39) + filename$ + chr$(39))
+	if (left$(system$("catattr -d BEOS:TYPE '" + filename$ + "'"), 15)) <> "application/zip" AND  (left$(system$("catattr -d BEOS:TYPE '" + filename$ + "'"), 24))  <>  "application/java-archive"then
+		alert filename$ + "\n does not look like a zip or jar file! Please check and fix in Tracker", "OK", "warning"
+		return 0
+	else
+		return 1
+	endif
+end sub
+
